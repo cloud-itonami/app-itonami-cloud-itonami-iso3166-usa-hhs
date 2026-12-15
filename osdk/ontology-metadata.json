@@ -1,0 +1,2221 @@
+{
+  "actionTypes": {
+    "confirm-citation-quote": {
+      "apiName": "confirm-citation-quote",
+      "description": "Confirm that a citation quote matches the official source byte-for-byte, updating isByteExact and verifiedAt.",
+      "displayName": "Confirm Citation Quote",
+      "operations": [
+        {
+          "objectTypeApiName": "CitationQuote",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "anchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isByteExact": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsByteExact",
+          "required": false,
+          "typeClasses": []
+        },
+        "quoteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QuoteId",
+          "required": true,
+          "typeClasses": []
+        },
+        "quotedText": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "QuotedText",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceAnchorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.confirm-citation-quote",
+      "status": "ACTIVE"
+    },
+    "record-absence-check": {
+      "apiName": "record-absence-check",
+      "description": "Record a new verification that a specific regulatory provision does not exist in the cited source.",
+      "displayName": "Record Absence Check",
+      "operations": [
+        {
+          "objectTypeApiName": "AbsenceCheck",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "absenceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AbsenceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "checkedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CheckedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "checkedSourceUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckedSourceUrl",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "expectedProvision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExpectedProvision",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isConfirmedAbsent": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsConfirmedAbsent",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.record-absence-check",
+      "status": "ACTIVE"
+    },
+    "register-compliance-domain": {
+      "apiName": "register-compliance-domain",
+      "description": "Register a new distinct compliance domain within the HHS regulatory catalog, ensuring it is not collapsed with adjacent domains.",
+      "displayName": "Register Compliance Domain",
+      "operations": [
+        {
+          "objectTypeApiName": "ComplianceDomain",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "anchorCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AnchorCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainId",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainName",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDistinct": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDistinct",
+          "required": false,
+          "typeClasses": []
+        },
+        "ooyakeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OoyakeId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-compliance-domain",
+      "status": "ACTIVE"
+    },
+    "update-ooyake-metadata": {
+      "apiName": "update-ooyake-metadata",
+      "description": "Update metadata for a compliance organization entity, including official URL, head role, and contact page.",
+      "displayName": "Update Organization Metadata",
+      "operations": [
+        {
+          "objectTypeApiName": "ComplianceOoyake",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "contactPage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContactPage",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "headRole": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HeadRole",
+          "required": true,
+          "typeClasses": []
+        },
+        "iso3166Code": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Iso3166Code",
+          "required": false,
+          "typeClasses": []
+        },
+        "officialName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OfficialName",
+          "required": true,
+          "typeClasses": []
+        },
+        "officialUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OfficialUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "ooyakeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OoyakeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "parentIso3166Code": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ParentIso3166Code",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-ooyake-metadata",
+      "status": "ACTIVE"
+    },
+    "verify-regulatory-anchor": {
+      "apiName": "verify-regulatory-anchor",
+      "description": "Re-verify a regulatory anchor against the official source, updating the verifiedAt timestamp and isLive status.",
+      "displayName": "Verify Regulatory Anchor",
+      "operations": [
+        {
+          "objectTypeApiName": "RegulatoryAnchor",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "anchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AnchorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "cfrPart": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CfrPart",
+          "required": true,
+          "typeClasses": []
+        },
+        "cfrSection": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CfrSection",
+          "required": true,
+          "typeClasses": []
+        },
+        "cfrTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CfrTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainId",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "labelDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LabelDescription",
+          "required": false,
+          "typeClasses": []
+        },
+        "officialUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OfficialUrl",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-regulatory-anchor",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-hhs under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "AbsenceCheck": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "domain",
+          "cardinality": "ONE",
+          "displayName": "domain",
+          "foreignKeyPropertyApiName": "domainId",
+          "linkTypeRid": "ri.ComplianceDomain.domain-has-absence-check.AbsenceCheck",
+          "objectTypeApiName": "ComplianceDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "AbsenceCheck",
+        "datasources": [],
+        "description": "A verified record that a specific regulatory provision does NOT exist in the cited source, preventing false assumptions.",
+        "displayName": "Absence Check",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "absenceId",
+        "properties": {
+          "absenceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AbsenceId",
+            "rid": "ri.AbsenceCheck.absenceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CheckedAt",
+            "rid": "ri.AbsenceCheck.checkedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkedSourceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CheckedSourceUrl",
+            "rid": "ri.AbsenceCheck.checkedSourceUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.AbsenceCheck.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainId",
+            "rid": "ri.AbsenceCheck.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.AbsenceCheck.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.AbsenceCheck.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expectedProvision": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExpectedProvision",
+            "rid": "ri.AbsenceCheck.expectedProvision",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.AbsenceCheck.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isConfirmedAbsent": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsConfirmedAbsent",
+            "rid": "ri.AbsenceCheck.isConfirmedAbsent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.AbsenceCheck.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.AbsenceCheck.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.AbsenceCheck",
+        "status": "ACTIVE",
+        "titleProperty": "absenceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CitationQuote": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "anchor",
+          "cardinality": "ONE",
+          "displayName": "anchor",
+          "foreignKeyPropertyApiName": "anchorId",
+          "linkTypeRid": "ri.RegulatoryAnchor.anchor-has-quote.CitationQuote",
+          "objectTypeApiName": "RegulatoryAnchor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CitationQuote",
+        "datasources": [],
+        "description": "A byte-exact quote of live regulation text extracted from a regulatory anchor for verification purposes.",
+        "displayName": "Citation Quote",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "quoteId",
+        "properties": {
+          "anchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnchorId",
+            "rid": "ri.CitationQuote.anchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CitationQuote.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CitationQuote.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CitationQuote.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CitationQuote.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isByteExact": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsByteExact",
+            "rid": "ri.CitationQuote.isByteExact",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quoteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QuoteId",
+            "rid": "ri.CitationQuote.quoteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "quotedText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "QuotedText",
+            "rid": "ri.CitationQuote.quotedText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceAnchorId",
+            "rid": "ri.CitationQuote.sourceAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CitationQuote.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CitationQuote.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.CitationQuote.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CitationQuote",
+        "status": "ACTIVE",
+        "titleProperty": "quoteId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ComplianceArtifact": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "domain",
+          "cardinality": "ONE",
+          "displayName": "domain",
+          "foreignKeyPropertyApiName": "domainId",
+          "linkTypeRid": "ri.ComplianceDomain.artifact-belongs-to-domain.ComplianceArtifact",
+          "objectTypeApiName": "ComplianceDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ComplianceArtifact",
+        "datasources": [],
+        "description": "A navigable artifact within the compliance blueprint, such as a citation catalog, verification script, or governance document.",
+        "displayName": "Compliance Artifact",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "artifactId",
+        "properties": {
+          "artifactId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactId",
+            "rid": "ri.ComplianceArtifact.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artifactPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactPath",
+            "rid": "ri.ComplianceArtifact.artifactPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artifactType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactType",
+            "rid": "ri.ComplianceArtifact.artifactType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ComplianceArtifact.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainId",
+            "rid": "ri.ComplianceArtifact.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ComplianceArtifact.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ComplianceArtifact.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ComplianceArtifact.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModified": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModified",
+            "rid": "ri.ComplianceArtifact.lastModified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "license": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "License",
+            "rid": "ri.ComplianceArtifact.license",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maturity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Maturity",
+            "rid": "ri.ComplianceArtifact.maturity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ComplianceArtifact.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ComplianceArtifact.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ComplianceArtifact",
+        "status": "ACTIVE",
+        "titleProperty": "artifactId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ComplianceDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "anchors",
+          "cardinality": "MANY",
+          "displayName": "anchors",
+          "linkTypeRid": "ri.ComplianceDomain.domain-contains-anchor.RegulatoryAnchor",
+          "objectTypeApiName": "RegulatoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "absenceChecks",
+          "cardinality": "MANY",
+          "displayName": "absenceChecks",
+          "linkTypeRid": "ri.ComplianceDomain.domain-has-absence-check.AbsenceCheck",
+          "objectTypeApiName": "AbsenceCheck",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingOoyake",
+          "cardinality": "ONE",
+          "displayName": "governingOoyake",
+          "foreignKeyPropertyApiName": "ooyakeId",
+          "linkTypeRid": "ri.ComplianceOoyake.ooyake-governs-domain.ComplianceDomain",
+          "objectTypeApiName": "ComplianceOoyake",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "artifacts",
+          "cardinality": "MANY",
+          "displayName": "artifacts",
+          "linkTypeRid": "ri.ComplianceDomain.artifact-belongs-to-domain.ComplianceArtifact",
+          "objectTypeApiName": "ComplianceArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ComplianceDomain",
+        "datasources": [],
+        "description": "A distinct regulatory domain within HHS that must not be collapsed into a single paperwork story (e.g., HIPAA Privacy/Security, CMS program rules, SUD confidentiality, Uniform Guid",
+        "displayName": "Compliance Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "anchorCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AnchorCount",
+            "rid": "ri.ComplianceDomain.anchorCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ComplianceDomain.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainDescription",
+            "rid": "ri.ComplianceDomain.domainDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainId",
+            "rid": "ri.ComplianceDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainName",
+            "rid": "ri.ComplianceDomain.domainName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ComplianceDomain.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ComplianceDomain.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ComplianceDomain.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isDistinct": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsDistinct",
+            "rid": "ri.ComplianceDomain.isDistinct",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ooyakeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OoyakeId",
+            "rid": "ri.ComplianceDomain.ooyakeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ComplianceDomain.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ComplianceDomain.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ComplianceDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ComplianceOoyake": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "governedDomains",
+          "cardinality": "MANY",
+          "displayName": "governedDomains",
+          "linkTypeRid": "ri.ComplianceOoyake.ooyake-governs-domain.ComplianceDomain",
+          "objectTypeApiName": "ComplianceDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ComplianceOoyake",
+        "datasources": [],
+        "description": "An organization entity within the HHS compliance navigation blueprint, representing the official agency or a forkable OSS operator.",
+        "displayName": "Compliance Organization",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "ooyakeId",
+        "properties": {
+          "contactPage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContactPage",
+            "rid": "ri.ComplianceOoyake.contactPage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ComplianceOoyake.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ComplianceOoyake.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ComplianceOoyake.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ComplianceOoyake.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "headRole": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HeadRole",
+            "rid": "ri.ComplianceOoyake.headRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "iso3166Code": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Iso3166Code",
+            "rid": "ri.ComplianceOoyake.iso3166Code",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "officialName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OfficialName",
+            "rid": "ri.ComplianceOoyake.officialName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "officialUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OfficialUrl",
+            "rid": "ri.ComplianceOoyake.officialUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ooyakeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OoyakeId",
+            "rid": "ri.ComplianceOoyake.ooyakeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parentIso3166Code": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ParentIso3166Code",
+            "rid": "ri.ComplianceOoyake.parentIso3166Code",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ComplianceOoyake.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ComplianceOoyake.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ComplianceOoyake",
+        "status": "ACTIVE",
+        "titleProperty": "ooyakeId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "RegulatoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "domain",
+          "cardinality": "ONE",
+          "displayName": "domain",
+          "foreignKeyPropertyApiName": "domainId",
+          "linkTypeRid": "ri.ComplianceDomain.domain-contains-anchor.RegulatoryAnchor",
+          "objectTypeApiName": "ComplianceDomain",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "quotes",
+          "cardinality": "MANY",
+          "displayName": "quotes",
+          "linkTypeRid": "ri.RegulatoryAnchor.anchor-has-quote.CitationQuote",
+          "objectTypeApiName": "CitationQuote",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "RegulatoryAnchor",
+        "datasources": [],
+        "description": "A single verified regulatory citation from the HHS compliance catalog, anchored to a specific CFR title, part, or section.",
+        "displayName": "Regulatory Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "anchorId",
+        "properties": {
+          "anchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AnchorId",
+            "rid": "ri.RegulatoryAnchor.anchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cfrPart": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CfrPart",
+            "rid": "ri.RegulatoryAnchor.cfrPart",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cfrSection": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CfrSection",
+            "rid": "ri.RegulatoryAnchor.cfrSection",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cfrTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CfrTitle",
+            "rid": "ri.RegulatoryAnchor.cfrTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.RegulatoryAnchor.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainId",
+            "rid": "ri.RegulatoryAnchor.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.RegulatoryAnchor.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.RegulatoryAnchor.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.RegulatoryAnchor.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "labelDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LabelDescription",
+            "rid": "ri.RegulatoryAnchor.labelDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "officialUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OfficialUrl",
+            "rid": "ri.RegulatoryAnchor.officialUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.RegulatoryAnchor.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.RegulatoryAnchor.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.RegulatoryAnchor.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.RegulatoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "anchorId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiIso3166UsaHhs",
+    "description": "Ontology for navigating HHS-specific regulatory compliance across HIPAA, CMS program rules, SUD confidentiality, and Uniform Guidance federal awards.",
+    "displayName": "HHS Regulatory Compliance Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

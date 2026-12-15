@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-hhs
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hhsregulatorycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-hhs")
+  (:iri-base "https://itonami.cloud/ns/hhs-regulatory-compliance#")
+
+  (class :hhs-regulatory-compliance/RegulatoryAnchor
+    (:extends [:kotoba/Resource])
+    (:implements [:hhs-regulatory-compliance/DomainGovernedArtifact])
+    (:primary-key :hhs-regulatory-compliance/anchorId)
+    (:required [:hhs-regulatory-compliance/anchorId :hhs-regulatory-compliance/cfrTitle :hhs-regulatory-compliance/cfrPart :hhs-regulatory-compliance/cfrSection :hhs-regulatory-compliance/labelDescription :hhs-regulatory-compliance/officialUrl :hhs-regulatory-compliance/verifiedAt :hhs-regulatory-compliance/domainId])
+    (:invariant "Every RegulatoryAnchor must have a non-empty cfrTitle, cfrPart, and labelDescription, and must be linked to at least one ComplianceDomain.")
+    (:meaning "Invariant enforcement for regulatory citations"))
+
+  (class :hhs-regulatory-compliance/ComplianceDomain
+    (:extends [:kotoba/Resource])
+    (:implements [:hhs-regulatory-compliance/DomainGovernedArtifact])
+    (:primary-key :hhs-regulatory-compliance/domainId)
+    (:required [:hhs-regulatory-compliance/domainId :hhs-regulatory-compliance/domainName :hhs-regulatory-compliance/domainDescription :hhs-regulatory-compliance/anchorCount :hhs-regulatory-compliance/isDistinct :hhs-regulatory-compliance/ooyakeId])
+    (:invariant "No two ComplianceDomain instances may share the same domainName, and each domain must explicitly declare its isDistinct flag as true.")
+    (:meaning "Prevents collapse of distinct HHS regulatory domains"))
+
+  (class :hhs-regulatory-compliance/CitationQuote
+    (:extends [:kotoba/Resource])
+    (:implements [:hhs-regulatory-compliance/DomainGovernedArtifact])
+    (:primary-key :hhs-regulatory-compliance/quoteId)
+    (:required [:hhs-regulatory-compliance/quoteId :hhs-regulatory-compliance/quotedText :hhs-regulatory-compliance/sourceAnchorId :hhs-regulatory-compliance/verifiedAt :hhs-regulatory-compliance/isByteExact :hhs-regulatory-compliance/anchorId])
+    (:invariant "A CitationQuote with isByteExact=true must have a verifiedAt timestamp no older than 90 days from the current time.")
+    (:meaning "Ensures citation quotes are verifiable against official sources"))
+
+  (class :hhs-regulatory-compliance/AbsenceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:hhs-regulatory-compliance/DomainGovernedArtifact])
+    (:primary-key :hhs-regulatory-compliance/absenceId)
+    (:required [:hhs-regulatory-compliance/absenceId :hhs-regulatory-compliance/expectedProvision :hhs-regulatory-compliance/checkedAt :hhs-regulatory-compliance/isConfirmedAbsent :hhs-regulatory-compliance/checkedSourceUrl :hhs-regulatory-compliance/domainId])
+    (:invariant "An AbsenceCheck with isConfirmedAbsent=true must have a checkedAt timestamp within the last 180 days.")
+    (:meaning "Guards against false assumptions about regulatory provisions"))
+
+  (class :hhs-regulatory-compliance/ComplianceOoyake
+    (:extends [:kotoba/Resource])
+    (:implements [:hhs-regulatory-compliance/DomainGovernedArtifact])
+    (:primary-key :hhs-regulatory-compliance/ooyakeId)
+    (:required [:hhs-regulatory-compliance/ooyakeId :hhs-regulatory-compliance/officialName :hhs-regulatory-compliance/officialUrl :hhs-regulatory-compliance/headRole :hhs-regulatory-compliance/contactPage :hhs-regulatory-compliance/iso3166Code :hhs-regulatory-compliance/parentIso3166Code])
+    (:invariant "Every ComplianceOoyake with a non-null parentIso3166Code must have that code resolvable to an existing ComplianceOoyake instance.")
+    (:meaning "Enforces ISO 3166 parent-child relationships for compliance organizations"))
+
+  (class :hhs-regulatory-compliance/ComplianceArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:hhs-regulatory-compliance/DomainGovernedArtifact])
+    (:primary-key :hhs-regulatory-compliance/artifactId)
+    (:required [:hhs-regulatory-compliance/artifactId :hhs-regulatory-compliance/artifactPath :hhs-regulatory-compliance/artifactType :hhs-regulatory-compliance/license :hhs-regulatory-compliance/maturity :hhs-regulatory-compliance/lastModified :hhs-regulatory-compliance/domainId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A navigable artifact within the compliance blueprint, such as a citation catalog, verification script, or governance document."))
+
+  (relation :hhs-regulatory-compliance/domainContainsAnchor
+    (:from :hhs-regulatory-compliance/ComplianceDomain)
+    (:to :hhs-regulatory-compliance/RegulatoryAnchor)
+    (:foreign-key :hhs-regulatory-compliance/domainId))
+
+  (relation :hhs-regulatory-compliance/anchorHasQuote
+    (:from :hhs-regulatory-compliance/RegulatoryAnchor)
+    (:to :hhs-regulatory-compliance/CitationQuote)
+    (:foreign-key :hhs-regulatory-compliance/anchorId))
+
+  (relation :hhs-regulatory-compliance/domainHasAbsenceCheck
+    (:from :hhs-regulatory-compliance/ComplianceDomain)
+    (:to :hhs-regulatory-compliance/AbsenceCheck)
+    (:foreign-key :hhs-regulatory-compliance/domainId))
+
+  (relation :hhs-regulatory-compliance/ooyakeGovernsDomain
+    (:from :hhs-regulatory-compliance/ComplianceOoyake)
+    (:to :hhs-regulatory-compliance/ComplianceDomain)
+    (:foreign-key :hhs-regulatory-compliance/ooyakeId))
+
+  (relation :hhs-regulatory-compliance/artifactBelongsToDomain
+    (:from :hhs-regulatory-compliance/ComplianceDomain)
+    (:to :hhs-regulatory-compliance/ComplianceArtifact)
+    (:foreign-key :hhs-regulatory-compliance/domainId))
+
+  (action :hhs-regulatory-compliance/verify-regulatory-anchor
+    (:target :hhs-regulatory-compliance/RegulatoryAnchor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verify a regulatory anchor against the official source, updating the verifiedAt timestamp and isLive status."))
+
+  (action :hhs-regulatory-compliance/confirm-citation-quote
+    (:target :hhs-regulatory-compliance/CitationQuote)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirm that a citation quote matches the official source byte-for-byte, updating isByteExact and verifiedAt."))
+
+  (action :hhs-regulatory-compliance/record-absence-check
+    (:target :hhs-regulatory-compliance/AbsenceCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new verification that a specific regulatory provision does not exist in the cited source."))
+
+  (action :hhs-regulatory-compliance/register-compliance-domain
+    (:target :hhs-regulatory-compliance/ComplianceDomain)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new distinct compliance domain within the HHS regulatory catalog, ensuring it is not collapsed with adjacent domains."))
+
+  (action :hhs-regulatory-compliance/update-ooyake-metadata
+    (:target :hhs-regulatory-compliance/ComplianceOoyake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update metadata for a compliance organization entity, including official URL, head role, and contact page."))
+
+)
