@@ -1,5 +1,3 @@
-export { confirmCitationQuote } from './actions/confirmCitationQuote.js';
-export { recordAbsenceCheck } from './actions/recordAbsenceCheck.js';
-export { registerComplianceDomain } from './actions/registerComplianceDomain.js';
-export { updateOoyakeMetadata } from './actions/updateOoyakeMetadata.js';
-export { verifyRegulatoryAnchor } from './actions/verifyRegulatoryAnchor.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

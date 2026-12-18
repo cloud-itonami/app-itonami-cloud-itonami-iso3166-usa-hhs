@@ -1,22 +1,16 @@
-export {
-  confirmCitationQuote,
-  recordAbsenceCheck,
-  registerComplianceDomain,
-  updateOoyakeMetadata,
-  verifyRegulatoryAnchor,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AbsenceCheck,
-  CitationQuote,
-  ComplianceArtifact,
-  ComplianceDomain,
-  ComplianceOoyake,
-  RegulatoryAnchor,
+  RepositoryAnchor,
+  Iso3166UsaHhsConceptNode,
+  Iso3166UsaHhsCrosswalkEdge,
+  Iso3166UsaHhsReceipt,
+  Iso3166UsaHhsSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
