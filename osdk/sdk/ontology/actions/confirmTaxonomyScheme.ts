@@ -8,29 +8,23 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace verifyRegulatoryAnchor {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    anchorId: {
-      displayName: 'AnchorId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    cfrPart: {
-      displayName: 'CfrPart';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    cfrSection: {
-      displayName: 'CfrSection';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    cfrTitle: {
-      displayName: 'CfrTitle';
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -40,12 +34,6 @@ export namespace verifyRegulatoryAnchor {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    domainId: {
-      displayName: 'DomainId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,16 +53,34 @@ export namespace verifyRegulatoryAnchor {
       nullable: false;
       type: 'string';
     };
-    labelDescription: {
-      displayName: 'LabelDescription';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    officialUrl: {
-      displayName: 'OfficialUrl';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -89,29 +95,19 @@ export namespace verifyRegulatoryAnchor {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Re-verify a regulatory anchor against the official source, updating the verifiedAt timestamp and isLive status.
+   * Confirm ISO3166-USA-HHS scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly anchorId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly cfrPart: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cfrSection: ActionParam.PrimitiveType<'string'>;
-
-    readonly cfrTitle: ActionParam.PrimitiveType<'string'>;
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly domainId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -119,84 +115,88 @@ export namespace verifyRegulatoryAnchor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly labelDescription?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly officialUrl?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-verify a regulatory anchor against the official source, updating the verifiedAt timestamp and isLive status.
+     * Confirm ISO3166-USA-HHS scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: verifyRegulatoryAnchor.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<verifyRegulatoryAnchor.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Re-verify a regulatory anchor against the official source, updating the verifiedAt timestamp and isLive status.
+ * Confirm ISO3166-USA-HHS scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} anchorId
- * @param {ActionParam.PrimitiveType<"string">} cfrPart
- * @param {ActionParam.PrimitiveType<"string">} cfrSection
- * @param {ActionParam.PrimitiveType<"string">} cfrTitle
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [domainId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [labelDescription]
- * @param {ActionParam.PrimitiveType<"string">} [officialUrl]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedAt]
  */
-export interface verifyRegulatoryAnchor extends ActionDefinition<verifyRegulatoryAnchor.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'verifyRegulatoryAnchor';
-    description: 'Re-verify a regulatory anchor against the official source, updating the verifiedAt timestamp and isLive status.';
-    displayName: 'Verify Regulatory Anchor';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISO3166-USA-HHS scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      RegulatoryAnchor: {
+      Iso3166UsaHhsSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: verifyRegulatoryAnchor.ParamsDefinition;
-    rid: 'ri.action.verify-regulatory-anchor';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'verify-regulatory-anchor';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: verifyRegulatoryAnchor.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'verifyRegulatoryAnchor';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'verify-regulatory-anchor';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const verifyRegulatoryAnchor: verifyRegulatoryAnchor = {
-  apiName: 'verifyRegulatoryAnchor',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'verify-regulatory-anchor',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

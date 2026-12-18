@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceDomain } from './ComplianceDomain.js';
+import type { Iso3166UsaHhsSchemeEntry } from './Iso3166UsaHhsSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceOoyake {
+export namespace Iso3166UsaHhsReceipt {
   export type PropertyKeys =
-    | 'contactPage'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'headRole'
-    | 'iso3166Code'
-    | 'officialName'
-    | 'officialUrl'
-    | 'ooyakeId'
-    | 'parentIso3166Code'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedDomains: ComplianceDomain.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaHhsSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContactPage'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contactPage: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +70,39 @@ export namespace ComplianceOoyake {
     /**
      *   property status: active
      *
-     *   display name: 'HeadRole'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly headRole: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'ReceiptId'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OfficialName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly officialName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfficialUrl'
+     *   display name: 'RootCid'
      */
-    readonly officialUrl: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OoyakeId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ooyakeId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentIso3166Code'
+     *   display name: 'StorageBackend'
      */
-    readonly parentIso3166Code: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ComplianceOoyake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceOoyake, ComplianceOoyake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaHhsReceipt, Iso3166UsaHhsReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceOoyake.Props = keyof ComplianceOoyake.Props,
-  > = $Osdk.Instance<ComplianceOoyake, OPTIONS, K>;
+    K extends keyof Iso3166UsaHhsReceipt.Props = keyof Iso3166UsaHhsReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaHhsReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceOoyake.Props = keyof ComplianceOoyake.Props,
+    K extends keyof Iso3166UsaHhsReceipt.Props = keyof Iso3166UsaHhsReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceOoyake extends $ObjectTypeDefinition {
+export interface Iso3166UsaHhsReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceOoyake';
-  primaryKeyApiName: 'ooyakeId';
+  apiName: 'Iso3166UsaHhsReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceOoyake.ObjectSet;
-    props: ComplianceOoyake.Props;
-    linksType: ComplianceOoyake.Links;
-    strictProps: ComplianceOoyake.StrictProps;
-    requiredProps: 'ooyakeId';
-    apiName: 'ComplianceOoyake';
-    description: 'An organization entity within the HHS compliance navigation blueprint, representing the official agency or a forkable OSS operator.';
-    displayName: 'Compliance Organization';
+    objectSet: Iso3166UsaHhsReceipt.ObjectSet;
+    props: Iso3166UsaHhsReceipt.Props;
+    linksType: Iso3166UsaHhsReceipt.Links;
+    strictProps: Iso3166UsaHhsReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaHhsReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-HHS.';
+    displayName: 'ISO3166-USA-HHS Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface ComplianceOoyake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedDomains: $ObjectMetadata.Link<ComplianceDomain, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaHhsSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ooyakeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContactPage'
+       *   display name: 'CanonicalTargetId'
        */
-      contactPage: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +205,39 @@ export interface ComplianceOoyake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeadRole'
+       *   display name: 'OntologyVerificationState'
        */
-      headRole: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'ReceiptId'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficialName'
+       *   display name: 'RepositoryAnchorId'
        */
-      officialName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficialUrl'
+       *   display name: 'RootCid'
        */
-      officialUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OoyakeId'
+       *   display name: 'SchemeEntryId'
        */
-      ooyakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentIso3166Code'
+       *   display name: 'StorageBackend'
        */
-      parentIso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ComplianceOoyake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceOoyake';
+    rid: 'ri.Iso3166UsaHhsReceipt';
     status: 'ACTIVE';
-    titleProperty: 'ooyakeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceOoyake = {
+export const Iso3166UsaHhsReceipt = {
   type: 'object',
-  apiName: 'ComplianceOoyake',
+  apiName: 'Iso3166UsaHhsReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ooyakeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceOoyake',
+    rid: 'ri.Iso3166UsaHhsReceipt',
   },
-} satisfies ComplianceOoyake & { internalDoNotUseMetadata: { rid: string } } as ComplianceOoyake;
+} satisfies Iso3166UsaHhsReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaHhsReceipt;
